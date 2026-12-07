@@ -1,660 +1,273 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>PlayNet Store</title>
+<title>Nova Store – Toko Game Digital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f2f5fa;--surface:#fff;--ink:#0a1a33;--muted:#5b6b85;--line:#d9e1ee;--blue:#0070d1;--blue2:#00439c;--hero:#06122b;--onhero:#fff;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#070d1c;--surface:#101a30;--ink:#eaf0fb;--muted:#93a3c0;--line:#22304d;--blue:#3b9cff;--blue2:#1c64d8;--hero:#030813}}
-:root[data-theme="dark"]{--bg:#070d1c;--surface:#101a30;--ink:#eaf0fb;--muted:#93a3c0;--line:#22304d;--blue:#3b9cff;--blue2:#1c64d8;--hero:#030813}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;line-height:1.5}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--hero);color:var(--onhero);display:flex;align-items:center;gap:16px;padding:12px 20px;flex-wrap:wrap}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--hero);z-index:10}
-.logo{font-weight:800;font-size:1.25rem;letter-spacing:.5px;display:flex;align-items:center;gap:8px}
-.logo i{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#3b9cff,#0043ac);display:inline-block}
-nav{display:flex;gap:4px;flex:1;overflow-x:auto}
-nav button{background:none;border:0;color:#b9c7e2;font:inherit;padding:8px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
-nav button.on,nav button:hover{background:rgba(255,255,255,.12);color:#fff}
-.tools{display:flex;gap:10px;align-items:center}
-input[type=search]{border:1px solid #2a3b5e;background:#0d1a38;color:#fff;border-radius:999px;padding:8px 14px;width:170px;font:inherit}
-.btn{background:var(--blue);color:#fff;border:0;border-radius:999px;padding:10px 20px;font:inherit;font-weight:600;cursor:pointer}
-.btn:hover{background:var(--blue2)}
-.btn.ghost{background:rgba(255,255,255,.14)}
-.cart{position:relative}
-.cart b{background:#ff4f5e;border-radius:999px;font-size:.75rem;padding:0 7px;margin-left:6px}
-button:focus-visible,input:focus-visible{outline:3px solid #7cc0ff;outline-offset:2px}
-.hero{background:var(--hero);color:var(--onhero);padding:56px 20px 64px;position:relative;overflow:hidden;transition:background .4s}
-.hero::after{content:"";position:absolute;right:-120px;top:-100px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,var(--glow,#1d6fff) 0%,transparent 65%);opacity:.55}
-.wrap{max-width:1100px;margin:0 auto;position:relative;z-index:1}
-.hero h1{font-size:clamp(2rem,6vw,3.6rem);line-height:1.05;margin:8px 0 12px;max-width:14ch}
-.hero p{max-width:48ch;color:#c4d1ea;margin:0 0 24px}
-.dots{display:flex;gap:8px;margin-top:28px}
-.dots button{width:34px;height:5px;border:0;border-radius:3px;background:rgba(255,255,255,.3);cursor:pointer}
-.dots button.on{background:#fff}
-.hcover{position:absolute;right:0;top:50%;transform:translateY(-50%);width:220px;border-radius:16px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.5)}
-.hcover .cover{padding:16px;font-size:1.3rem}
-.hcover .cover.swap{animation:pop .5s ease}
-@keyframes pop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
-@media(max-width:700px){.hcover{position:static;transform:none;width:150px;margin-bottom:18px}}
-@media(prefers-reduced-motion:reduce){.hcover .cover.swap{animation:none}}
-section{max-width:1100px;margin:0 auto;padding:36px 20px 0}
-h2{font-size:1.4rem;margin:0 0 16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
-.cover{aspect-ratio:3/4;display:flex;align-items:flex-end;padding:14px;color:#fff;font-weight:800;font-size:1.15rem;line-height:1.1;position:relative;overflow:hidden}
-.cover svg{position:absolute;inset:0;width:100%;height:100%}
-.cover::after{content:"";position:absolute;inset:auto 0 0;height:42%;background:linear-gradient(transparent,rgba(0,0,0,.7))}
-.cover span{position:relative;z-index:1;text-shadow:0 2px 8px rgba(0,0,0,.6)}
-.info{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
-.info small{color:var(--muted)}
-.price{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:8px}
-.price s{color:var(--muted);font-size:.85rem}
-.off{background:#ffd23f;color:#3a2a00;border-radius:6px;padding:0 6px;font-weight:700;font-size:.8rem}
-.add{margin-left:auto;background:none;border:1.5px solid var(--blue);color:var(--blue);border-radius:999px;padding:4px 12px;font:inherit;font-weight:600;cursor:pointer}
-.add.done{background:var(--blue);color:#fff}
-.profile{display:grid;grid-template-columns:auto 1fr;gap:20px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;align-items:center}
-.avatar{width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,#3b9cff,#7b4dff);display:grid;place-items:center;color:#fff;font-size:2rem;font-weight:800}
-.trophies{display:flex;gap:18px;flex-wrap:wrap;margin-top:8px}
-.trophies span{color:var(--muted);font-size:.9rem}.trophies b{color:var(--ink);font-size:1.2rem;display:block}
-.bar{height:8px;background:var(--line);border-radius:4px;margin-top:12px;overflow:hidden}.bar i{display:block;height:100%;width:62%;background:var(--blue)}
-.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-.plan{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
-.plan.best{border:2px solid var(--blue)}
-.plan h3{margin:0}.plan .p{font-size:1.5rem;font-weight:800;margin:6px 0}
-.plan ul{padding-left:18px;color:var(--muted);margin:8px 0 0}
-.empty{color:var(--muted);padding:24px 0}
-.social{display:flex;justify-content:center;gap:12px;margin:0 0 16px;padding:0;list-style:none}
-.social a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1);color:#dbe6fb;transition:background .2s,color .2s,transform .2s}
-.social a:hover,.social a:focus-visible{color:#fff;transform:translateY(-2px)}
-.social .fb:hover,.social .fb:focus-visible{background:#1877f2}
-.social .yt:hover,.social .yt:focus-visible{background:#ff0000}
-.social .wa:hover,.social .wa:focus-visible{background:#25d366}
-.social .ig:hover,.social .ig:focus-visible{background:linear-gradient(45deg,#f9a03f,#e1306c,#7b3fe4)}
-.social svg{width:22px;height:22px}
-.social .tt:hover,.social .tt:focus-visible{background:#111;box-shadow:-2px -2px 0 #25f4ee,2px 2px 0 #fe2c55}
-footer .follow{margin:0 0 12px;color:#c4d1ea;font-weight:600}
-footer{margin-top:48px;padding:28px 20px;background:var(--hero);color:#9fb0cf;text-align:center;font-size:.85rem}
-.player{display:grid;grid-template-columns:1fr 300px;gap:16px;align-items:start}
-.stage{position:relative;aspect-ratio:16/9;border-radius:14px 14px 0 0;overflow:hidden;background:#000;cursor:pointer;color:#fff}
-.kb{position:absolute;inset:0;animation:kb 12s linear forwards}
-.kb svg{width:100%;height:100%;display:block}
-@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.28) translate(-3%,-2%)}}
-.paused .kb,.paused .sweep{animation-play-state:paused}
-.stage::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.75)),linear-gradient(90deg,rgba(0,0,0,.35),transparent 30%,transparent 70%,rgba(0,0,0,.35));pointer-events:none}
-.sweep{position:absolute;top:0;bottom:0;width:30%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);transform:skewX(-20deg);animation:sw 4s linear infinite;z-index:1}
-@keyframes sw{from{left:-40%}to{left:120%}}
-.badge{position:absolute;top:12px;left:12px;z-index:2;background:rgba(0,0,0,.55);border-radius:6px;padding:2px 8px;font-size:.78rem;font-weight:700}
-.cap{position:absolute;left:18px;right:18px;bottom:14px;z-index:2;font-size:clamp(1.1rem,3vw,1.9rem);font-weight:800;text-shadow:0 2px 10px rgba(0,0,0,.7)}
-.cap span{display:block;animation:pop .6s ease}
-.ctrl{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-top:0;border-radius:0 0 14px 14px;padding:10px 14px}
-.ctrl button{background:none;border:0;color:var(--ink);font-size:1.1rem;cursor:pointer;padding:4px 6px;border-radius:6px}
-.seek{flex:1;height:8px;border-radius:4px;background:var(--line);cursor:pointer;overflow:hidden}
-.seek i{display:block;height:100%;width:0;background:var(--blue)}
-#tm{font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
-.plist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
-.plist button{width:100%;display:flex;gap:10px;align-items:center;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px;cursor:pointer;color:var(--ink);font:inherit}
-.plist button.on{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}
-.th{width:96px;aspect-ratio:16/9;border-radius:8px;overflow:hidden;flex:none}.th svg{width:100%;height:100%;display:block}
-.plist b{display:block;font-size:.95rem}.plist small{color:var(--muted)}
-@media(max-width:820px){.player{grid-template-columns:1fr}.plist{flex-direction:row;overflow-x:auto}.plist li{flex:0 0 220px}}
-@media(prefers-reduced-motion:reduce){.kb,.sweep,.cap span{animation:none}}
-.head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.head h2{margin:0}
-.addForm{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;align-items:end}
-.addForm[hidden]{display:none}
-.addForm label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:var(--muted)}
-.addForm input,.addForm select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%}
-.addForm input[type=color]{padding:2px;height:38px}
-.addForm .row{grid-column:1/-1;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-#ferr{color:#e5384d;font-size:.9rem}
-.del{margin-top:6px;background:none;border:0;color:var(--muted);font:inherit;font-size:.85rem;cursor:pointer;text-decoration:underline;align-self:flex-start}
-.del.ask{color:#e5384d;font-weight:600}
-.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.addForm .wide{grid-column:1/-1}
-.addForm .hint{color:var(--muted);font-size:.8rem;margin-top:-4px}
-.trophies i{display:block;font-style:normal}
-.note{margin:0}
-body.editing [data-e],body.editing [data-h]{outline:1.5px dashed #7cc0ff;outline-offset:3px;cursor:text}
-.del.edit-btn{display:none}body.editing .del.edit-btn{display:block}
-.addForm [hidden]{display:none!important}
-.addForm input[type=checkbox]{width:auto}
-#frw{flex-direction:row;align-items:center;gap:8px}
-.btn.sec{background:var(--line);color:var(--ink)}
-.sedit{max-width:520px;margin:0 auto 16px;display:grid;gap:8px;text-align:left}
-.sedit[hidden]{display:none}
-.sedit label{display:grid;gap:2px;color:#c4d1ea;font-size:.8rem}
-.sedit input{background:#0d1a38;border:1px solid #2a3b5e;color:#fff;border-radius:8px;padding:8px;font:inherit}
-.sedit input[aria-invalid]{border-color:#ff4f5e}
-.tedit{grid-column:1/-1}
-.etool{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;z-index:15}
-.etool .btn{box-shadow:0 6px 20px rgba(0,0,0,.35)}
-.etool .alt{background:#e5384d}
-.stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:3;background:#000}
-.stage.yt::after,.stage.yt .sweep,.stage.yt .cap,.stage.yt .badge{display:none}
-.ctrl a.btn{padding:6px 12px;font-size:.85rem;text-decoration:none;white-space:nowrap}
-#yerr{color:#e5384d;font-size:.85rem}
-#hfrw{flex-direction:row;align-items:center;gap:8px}
-.cover[role=button],.lk{cursor:pointer}.lk:hover{color:var(--blue)}
-.pv{position:fixed;inset:0;z-index:30;background:rgba(3,8,19,.78);display:grid;place-items:start center;overflow:auto;padding:max(20px,env(safe-area-inset-top,0px)) 16px calc(20px + env(safe-area-inset-bottom,0px))}
-.pv[hidden]{display:none}
-.pvbox{position:relative;width:min(1100px,100%);background:var(--surface);color:var(--ink);border-radius:16px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5);margin:auto 0}
-.pvx{position:absolute;top:12px;right:12px;z-index:5;width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:1.1rem;cursor:pointer}
-.pvhero{position:relative;aspect-ratio:16/9;container-type:inline-size;overflow:hidden;background:#000;color:#fff}
-.pvhero svg,.pvhero img{position:absolute;inset:0;width:100%;height:100%}
-.pvhero img{object-fit:cover}
-.pvhero::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(0,0,0,.8))}
-.pvtitle{position:absolute;left:4cqw;bottom:4cqw;z-index:2;font-size:5cqw;font-weight:800;line-height:1.05;max-width:70cqw;text-shadow:0 .2cqw 1cqw rgba(0,0,0,.6)}
-.pvres{position:absolute;top:2cqw;left:2cqw;z-index:2;background:rgba(0,0,0,.55);border-radius:6px;padding:.3cqw 1cqw;font-size:1.4cqw;font-weight:700}
-.pvbody{display:flex;gap:24px;justify-content:space-between;flex-wrap:wrap;padding:22px 26px 26px}
-.pvmain{flex:1 1 340px}.pvmain h3{margin:0 0 4px;font-size:1.6rem}.pvmeta{color:var(--muted);margin:0 0 10px}.pvmain p{max-width:60ch}
-.pvbuy{display:flex;flex-direction:column;gap:10px;align-items:flex-start;min-width:220px}
-.pvbuy strong{font-size:1.5rem}.pvbuy small{color:var(--muted)}
-body:not(.admin) #addToggle,body:not(.admin) .del{display:none}
-.lgbox{width:min(380px,100%);margin:auto 0}
-.lgform{padding:24px;display:grid;gap:12px}
-.lgform h3{margin:0}
-.lgform label{display:grid;gap:4px;font-size:.85rem;color:var(--muted)}
-.lgform input{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px}
-.lgform .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-#lgerr,#aner{color:#e5384d;font-size:.85rem}
-.sedit .btn{justify-self:start}
-.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;opacity:0;transition:.25s;pointer-events:none;z-index:20}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-@media(max-width:560px){.profile{grid-template-columns:1fr}input[type=search]{width:120px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+  /* ============ 1. WARNA & TEMA (ubah di sini) ============ */
+  :root {
+    --bg: #eef1f8; --surface: #ffffff; --text: #141a2e; --muted: #5a6380;
+    --brand: #1f4fff;   /* warna utama */
+    --sale: #e0215b;    /* warna label diskon */
+    --wa: #1faa59;      /* warna tombol WhatsApp */
+    --line: #d6dbea; --radius: 10px;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #070b1a; --surface: #111836; --text: #eef1ff; --muted: #9aa3c7; --brand: #4d74ff; --line: #232c55;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #070b1a; --surface: #111836; --text: #eef1ff; --muted: #9aa3c7; --brand: #4d74ff; --line: #232c55;
+  }
+
+  /* ============ 2. DASAR ============ */
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 "Barlow", system-ui, sans-serif; }
+  h1, h2, .logo { font-family: "Chakra Petch", "Barlow", sans-serif; margin: 0; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+  /* ============ 3. HEADER ============ */
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
+  header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: var(--surface); border-bottom: 1px solid var(--line); }
+  .nav { display: flex; align-items: center; gap: 24px; height: 64px; }
+  .logo { font-size: 1.4rem; color: var(--brand); }
+  .menu { display: flex; gap: 20px; color: var(--muted); font-weight: 500; }
+  .menu a:hover { color: var(--text); }
+  .search { flex: 1; max-width: 320px; margin-left: auto; padding: 9px 14px; border: 1px solid var(--line); border-radius: 99px; background: var(--bg); color: var(--text); }
+  .wa-btn { background: var(--wa); color: #fff; padding: 9px 16px; border-radius: 99px; font-weight: 600; white-space: nowrap; }
+
+  /* ============ 4. SLIDER ============ */
+  .slider { position: relative; margin: 24px 0; border-radius: var(--radius); overflow: hidden; background: #0a1250; }
+  .track { display: flex; transition: transform .5s ease; }
+  .slide { flex: 0 0 100%; min-height: 400px; display: flex; align-items: flex-end; padding: 40px 40px 56px; color: #fff;
+    background-size: cover; background-position: center; }
+  .slide h1 { font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.05; max-width: 14ch; }
+  .slide p { max-width: 46ch; color: #e3e7ff; margin: 12px 0 20px; }
+  .btn { display: inline-block; border-radius: 99px; padding: 12px 24px; font-weight: 600; background: var(--wa); color: #fff; }
+  .arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border: 0; border-radius: 50%;
+    background: rgba(255,255,255,.85); color: #0a1250; font-size: 1.3rem; }
+  .arrow.prev { left: 14px; } .arrow.next { right: 14px; }
+  .dots { position: absolute; bottom: 18px; left: 40px; display: flex; gap: 8px; }
+  .dots button { width: 28px; height: 5px; border: 0; padding: 0; border-radius: 3px; background: rgba(255,255,255,.4); }
+  .dots button.on { background: #fff; }
+
+  /* ============ 5. KATEGORI & GRID GAME ============ */
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 32px 0 16px; }
+  .bar h2 { font-size: 1.6rem; margin-right: auto; }
+  .chip { border: 1px solid var(--line); background: var(--surface); color: var(--text); padding: 7px 14px; border-radius: 99px; }
+  .chip.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 20px; margin-bottom: 48px; }
+  .card { background: var(--surface); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+  .cover { aspect-ratio: 3/4; position: relative; background: var(--line); }
+  .cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .badge { position: absolute; top: 10px; left: 10px; background: var(--sale); color: #fff; font-weight: 600; font-size: .8rem; padding: 3px 8px; border-radius: 6px; }
+  .info { padding: 12px 14px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .info h3 { margin: 0; font-size: 1.05rem; line-height: 1.25; }
+  .genre { color: var(--muted); font-size: .9rem; }
+  .price { display: flex; gap: 8px; align-items: baseline; margin-top: auto; }
+  .price b { font-size: 1.1rem; }
+  .price s { color: var(--muted); font-size: .9rem; }
+  .order { text-align: center; background: var(--wa); color: #fff; border-radius: 99px; padding: 9px; font-weight: 600; }
+  .order:hover { filter: brightness(1.1); }
+  .empty { grid-column: 1/-1; color: var(--muted); padding: 40px 0; }
+  footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); font-size: .9rem; }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+  .socials { display: flex; gap: 10px; }
+  .socials a { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%;
+    background: var(--surface); border: 1px solid var(--line); color: var(--text); }
+  .socials a:hover { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .socials svg { width: 20px; height: 20px; }
+
+  /* ============ 6. RESPONSIF ============ */
+  @media (max-width: 720px) {
+    .menu { display: none; }
+    .slide { min-height: 320px; padding: 24px 24px 48px; }
+    .arrow { display: none; }
+    .dots { left: 24px; }
+    .grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .track { transition: none; } }
 </style>
 </head>
 <body>
+
 <header>
-  <div class="logo"><i></i><span>PlayNet</span></div>
-  <nav id="nav">
-    <button data-c="Semua" class="on">Store</button>
-    <button data-c="Aksi">Aksi</button>
-    <button data-c="Balap">Balap</button>
-    <button data-c="RPG">RPG</button>
-    <button data-c="Olahraga">Olahraga</button>
-  </nav>
-  <div class="tools">
-    <input type="search" id="q" placeholder="Cari game" aria-label="Cari game">
-    <button class="btn ghost cart" id="cartBtn">Keranjang<b id="count">0</b></button>
+  <div class="wrap nav">
+    <a href="#" class="logo">Nova Store</a>
+    <nav class="menu">
+      <a href="#">Beranda</a>
+      <a href="#game">Jelajahi</a>
+      <a href="#game">Diskon</a>
+    </nav>
+    <input class="search" id="search" type="search" placeholder="Cari game…" aria-label="Cari game">
+    <a class="wa-btn" id="waHeader" target="_blank" rel="noopener">Chat WhatsApp</a>
   </div>
 </header>
 
-<div class="hero" id="hero">
-  <div class="wrap">
-    <div class="hcover" id="hCover"></div>
-    <small id="hTag"></small>
-    <h1 id="hTitle"></h1>
-    <p id="hText"></p>
-    <a class="btn" id="hBtn" href="https://wa.me/6281378094083" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-block">Via WhatsApp</a>
+<main class="wrap">
+  <!-- SLIDER: isinya diatur dari data "slides" di bawah -->
+  <section class="slider" aria-label="Game unggulan">
+    <div class="track" id="track"></div>
+    <button class="arrow prev" onclick="goTo(current - 1)" aria-label="Slide sebelumnya">‹</button>
+    <button class="arrow next" onclick="goTo(current + 1)" aria-label="Slide berikutnya">›</button>
     <div class="dots" id="dots"></div>
-  </div>
-</div>
+  </section>
 
-<section class="hsec" id="hsec" hidden>
-  <div class="addForm" id="hedit">
-    <strong class="wide" id="hsl">Edit banner</strong>
-    <label>Label<input id="ht" maxlength="80"></label>
-    <label>Judul banner<input id="hti" maxlength="80"></label>
-    <label class="wide">Deskripsi<input id="hde" maxlength="300"></label>
-    <label>Judul di sampul<input id="hcap" maxlength="40"></label>
-    <label>Game untuk sampul dan tombol<select id="hg"></select></label>
-    <label>Warna cahaya<input id="hgl" type="color" value="#1d6fff"></label>
-    <label class="wide">Link foto sampul (opsional)<input id="hurl" type="url" placeholder="https://contoh.com/sampul.jpg"></label>
-    <label class="wide">Atau unggah foto sampul (opsional)<input id="hfile" type="file" accept="image/*"></label>
-    <label class="wide" id="hfrw" hidden><input type="checkbox" id="hfr"> Hapus foto sampul banner ini</label>
-    <small class="wide hint">Perubahan langsung terlihat di banner dan tersimpan otomatis. <span id="herr" role="alert" style="color:#e5384d"></span></small>
+  <div class="bar" id="game">
+    <h2>Game Populer</h2>
+    <div id="chips"></div>
   </div>
-</section>
-<section>
-  <div class="head"><h2 id="gTitle">Game terbaru</h2><button class="btn" id="addToggle" aria-expanded="false" aria-controls="addForm">+ Tambah game</button></div>
-  <form class="addForm" id="addForm" hidden novalidate>
-    <strong class="wide" id="formTitle">Tambah game baru</strong>
-    <label>Nama game<input id="fn" maxlength="40" placeholder="Contoh: Cyber Arena"></label>
-    <label>Kategori<select id="fc"><option>Aksi</option><option>Balap</option><option>RPG</option><option>Olahraga</option></select></label>
-    <label>Harga normal (Rp)<input id="fp" type="number" min="1000" step="1000" placeholder="499000"></label>
-    <label>Diskon (%)<input id="fo" type="number" min="0" max="90" value="0"></label>
-    <label>Warna sampul 1<input id="fc1" type="color" value="#00b4d8"></label>
-    <label>Warna sampul 2<input id="fc2" type="color" value="#03045e"></label>
-    <label class="wide">Link foto sampul (opsional)<input id="fu" type="url" placeholder="https://contoh.com/sampul.jpg"></label>
-    <label class="wide">Atau unggah foto sampul (opsional)<input id="ff" type="file" accept="image/*"></label>
-    <small class="wide hint">Jika link dan file diisi, file yang dipakai. Tanpa foto, sampul memakai dua warna di atas.</small>
-    <label class="wide">Deskripsi untuk halaman preview (opsional)<input id="fd" maxlength="300" placeholder="Ceritakan singkat tentang game ini"></label>
-    <label class="wide">Foto preview 1920×1080 (opsional)<input id="fw" type="file" accept="image/*"></label>
-    <label class="wide" id="fwrw" hidden><input type="checkbox" id="fwr"> Hapus foto preview yang sekarang</label>
-    <label class="wide" id="frw" hidden><input type="checkbox" id="fr"> Hapus foto sampul yang sekarang</label>
-    <div class="row"><button class="btn" type="submit" id="fsub">Simpan game</button><button class="btn sec" type="button" id="fcancel" hidden>Batal</button><button class="del" type="button" id="frestore" hidden>Kembalikan bawaan</button><span id="ferr" role="alert"></span></div>
-  </form>
   <div class="grid" id="grid"></div>
-</section>
-
-<section>
-  <h2>Profil &amp; trofi</h2>
-  <div class="profile">
-    <div class="avatar">AR</div>
-    <div>
-      <strong>AriPlays_ID</strong> <small style="color:var(--muted)">Level 42</small>
-      <div class="trophies">
-        <span><b>12</b>Platinum</span><span><b>58</b>Emas</span><span><b>131</b>Perak</span><span><b>402</b>Perunggu</span>
-      </div>
-      <div class="bar" role="progressbar" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100" aria-label="Progres level"><i></i></div>
-    </div>
-  </div>
-</section>
-
-<section id="stream">
-  <h2>Streaming trailer</h2>
-  <div class="player">
-    <div>
-      <div class="stage" id="stage" title="Klik untuk jeda/putar"><div id="scene"></div><div class="sweep"></div><span class="badge">TRAILER · 4K HDR</span><div class="cap" id="cap"></div></div>
-      <div class="ctrl"><button id="pp" aria-label="Putar atau jeda">⏸</button><button id="pv" aria-label="Video sebelumnya">⏮</button><button id="nx" aria-label="Video berikutnya">⏭</button><div class="seek" id="seek" role="progressbar" aria-label="Progres video"><i id="fill"></i></div><span id="tm">0:00 / 0:12</span><a id="ylink" class="btn sec" target="_blank" rel="noopener noreferrer" hidden>Buka di YouTube</a></div>
-    </div>
-    <ul class="plist" id="plist"></ul>
-    <div class="addForm tedit" id="tedit" hidden>
-      <strong class="wide">Edit trailer yang sedang tampil</strong>
-      <label class="wide">Judul trailer<input id="tt" maxlength="40"></label>
-      <label>Teks 1<input id="tc0" maxlength="60"></label>
-      <label>Teks 2<input id="tc1" maxlength="60"></label>
-      <label>Teks 3<input id="tc2" maxlength="60"></label>
-      <label class="wide">Link video YouTube (opsional)<input id="ty" type="url" placeholder="https://www.youtube.com/watch?v=..."></label>
-      <small class="wide hint">Tempel link YouTube lalu tekan Enter. Kosongkan kolom ini untuk kembali ke trailer animasi. <span id="yerr" role="alert"></span></small>
-    </div>
-  </div>
-</section>
-
-<section>
-  <h2>Langganan PlayNet Plus</h2>
-  <div class="plans">
-    <div class="plan"><h3>Essential</h3><div class="p">Rp 79.000<small>/bln</small></div><ul><li>Main online multipemain</li><li>2 game gratis tiap bulan</li><li>Simpanan cloud</li></ul></div>
-    <div class="plan best"><h3>Extra</h3><div class="p">Rp 129.000<small>/bln</small></div><ul><li>Semua fitur Essential</li><li>Katalog 400+ game</li><li>Uji coba game terbatas</li></ul></div>
-    <div class="plan"><h3>Premium</h3><div class="p">Rp 159.000<small>/bln</small></div><ul><li>Semua fitur Extra</li><li>Game klasik</li><li>Streaming cloud</li></ul></div>
-  </div>
-</section>
+</main>
 
 <footer>
-  <p class="follow">Ikuti PlayNet</p>
-  <ul class="social">
-    <li><a class="fb" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook PlayNet"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8.5V7c0-.7.3-1 1-1h2.2V2.5H14.6C11.7 2.5 10 4.3 10 7v1.5H7.5V12H10v9.5h4V12h2.8l.5-3.5z"/></svg></a></li>
-    <li><a class="yt" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube PlayNet"><svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M6.5 5h11A4.5 4.5 0 0122 9.5v5a4.5 4.5 0 01-4.5 4.5h-11A4.5 4.5 0 012 14.5v-5A4.5 4.5 0 016.5 5zM10 9v6l5.2-3z"/></svg></a></li>
-    <li><a class="wa" href="https://wa.me/6281378094083" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp PlayNet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5l1.4-4.3A8.6 8.6 0 1 1 8 19.3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9.2 7.8c-.4.5-.6 1.2-.3 2 .7 2 2.4 3.7 4.5 4.5.8.3 1.5.1 2-.3l.4-.9-1.9-1-.9.8c-1-.4-2-1.4-2.4-2.4l.8-.9-1-1.9z" fill="currentColor"/></svg></a></li>
-    <li><a class="ig" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram PlayNet"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg></a></li>
-    <li><a class="tt" href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" aria-label="TikTok PlayNet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v11.2a3.7 3.7 0 1 1-3.7-3.7"/><path d="M14 3c.3 2.6 2.1 4.3 5 4.6"/></svg></a></li>
-  </ul>
-  <div class="sedit" id="sedit" hidden></div>
-  <form class="sedit" id="aedit" hidden>
-    <small>Akun admin (berlaku di perangkat ini)</small>
-    <label>Username baru<input id="anu" autocomplete="off"></label>
-    <label>Sandi baru (minimal 8 karakter)<input id="anp" type="password" autocomplete="new-password"></label>
-    <button class="btn" type="submit">Simpan akun admin</button><span id="aner" role="alert"></span>
-  </form>
-  PlayNet adalah situs demo fiktif untuk desain. Semua nama game dan merek di sini hanyalah contoh.
+  <div class="wrap foot">
+    <span>© 2026 Nova Store. Contoh template toko game.</span>
+    <nav class="socials" id="socials" aria-label="Media sosial"></nav>
+  </div>
 </footer>
-<div class="pv" id="pv" role="dialog" aria-modal="true" aria-labelledby="pvt" hidden>
-  <div class="pvbox">
-    <button class="pvx" id="pvx" aria-label="Tutup preview">✕</button>
-    <div class="pvhero" id="pvhero"></div>
-    <div class="pvbody">
-      <div class="pvmain"><h3 id="pvt"></h3><p class="pvmeta" id="pvmeta"></p><p id="pvdesc"></p></div>
-      <div class="pvbuy"><div class="price" id="pvprice"></div><a class="btn" id="pvadd" href="https://wa.me/6281378094083" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-block">Via WhatsApp</a><small>Sampul preview 1920 × 1080 (16:9)</small></div>
-    </div>
-  </div>
-</div>
-<div class="pv" id="lg" role="dialog" aria-modal="true" aria-labelledby="lgt" hidden>
-  <div class="pvbox lgbox">
-    <form class="lgform" id="lgf">
-      <h3 id="lgt">Masuk admin</h3>
-      <label>Username<input id="lgu" autocomplete="username" required></label>
-      <label>Sandi<input id="lgp" type="password" autocomplete="current-password" required></label>
-      <div class="row"><button class="btn" type="submit">Masuk</button><button class="btn sec" type="button" id="lgc">Batal</button><span id="lgerr" role="alert"></span></div>
-    </form>
-  </div>
-</div>
-<div class="etool"><button class="btn sec" id="login">🔒 Admin</button><button class="btn sec" id="logout" hidden>Keluar</button><button class="btn" id="emode" aria-pressed="false">✏️ Mode edit</button><button class="btn alt" id="ereset" hidden>Atur ulang semua</button></div>
-<div class="toast" id="toast" role="status"></div>
 
 <script>
-const games=[
- {n:"Neon Drift GT",c:"Balap",p:459000,o:35,g:["#ff2e93","#3a0ca3"],r:"Ulasan 4,6"},
- {n:"Kingdom of Ashes",c:"RPG",p:699000,o:0,g:["#7b2d00","#1a0b00"],r:"Ulasan 4,8"},
- {n:"Skyline Striker",c:"Aksi",p:599000,o:20,g:["#00b4d8","#03045e"],r:"Ulasan 4,3"},
- {n:"Pro Futsal 27",c:"Olahraga",p:529000,o:50,g:["#38b000","#004b23"],r:"Ulasan 4,1"},
- {n:"Shadow Ronin",c:"Aksi",p:649000,o:0,g:["#6a040f","#03071e"],r:"Ulasan 4,7"},
- {n:"Starbound Odyssey",c:"RPG",p:579000,o:30,g:["#7209b7","#10002b"],r:"Ulasan 4,5"},
- {n:"Turbo Kart Rally",c:"Balap",p:389000,o:25,g:["#ffb703","#d00000"],r:"Ulasan 4,2"},
- {n:"Hoops Legends",c:"Olahraga",p:499000,o:15,g:["#f77f00","#370617"],r:"Ulasan 4,0"}
-];
-const BASE=games.length;
-const ORIG=games.map(g=>({...g,g:[...g.g]}));
-const feat=[
- {i:0,tag:"Pre-order dibuka",t:"Neon Drift GT",d:"Balapan malam kota dengan mobil yang bisa kamu modifikasi sepenuhnya.",glow:"#ff2e93"},
- {i:1,tag:"Pilihan editor",t:"Kingdom of Ashes",d:"RPG dunia terbuka dengan 80 jam cerita dan pilihan yang mengubah akhir.",glow:"#ff7b00"},
- {i:3,tag:"Diskon 50%",t:"Pro Futsal 27",d:"Musim baru, liga baru, dan mode karier yang lebih lengkap.",glow:"#38b000"}
-];
-const S=x=>`<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${x}</svg>`;
-const lg=(id,a,b,c)=>`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset=".6" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient></defs><rect width="300" height="400" fill="url(#${id})"/>`;
-const ART=[
-// 0 Neon Drift GT
-S(lg("g0","#1b0035","#ff2e93","#ff9e00")+`<circle cx="150" cy="150" r="62" fill="#ffd166"/><rect y="180" width="300" height="220" fill="#14002e"/><path d="M135 180h30l135 220H0z" fill="#241049"/><path d="M150 180L-60 400M150 180L40 400M150 180L110 400M150 180L190 400M150 180L260 400M150 180L360 400" stroke="#ff2e93" stroke-width="1.5" opacity=".7"/><path d="M148 190h4l2 40h-8zM148 245h4l3 40h-10z" fill="#ffd166"/><g transform="translate(0 -50)"><path d="M105 330l12-22h66l12 22 10 6v18H95v-18z" fill="#00e5ff"/><rect x="122" y="313" width="56" height="12" rx="3" fill="#14002e"/><circle cx="112" cy="340" r="4" fill="#ff2e93"/><circle cx="188" cy="340" r="4" fill="#ff2e93"/></g>`),
-// 1 Kingdom of Ashes
-S(lg("g1","#2b0a00","#b34700","#ff9a3c")+`<circle cx="230" cy="70" r="28" fill="#ffe3b0"/><path d="M0 260l60-90 50 60 50-110 60 100 40-50 40 60v180H0z" fill="#3a1508"/><g fill="#0d0402"><rect x="90" y="230" width="120" height="110"/><rect x="80" y="200" width="30" height="140"/><rect x="190" y="200" width="30" height="140"/><rect x="130" y="175" width="40" height="165"/><path d="M80 200l15-32 15 32zM190 200l15-32 15 32zM130 175l20-42 20 42z"/><rect y="330" width="300" height="70"/></g><g fill="#ffb347"><rect x="145" y="205" width="10" height="16"/><rect x="91" y="225" width="8" height="12"/><rect x="201" y="225" width="8" height="12"/><circle cx="60" cy="300" r="2"/><circle cx="240" cy="270" r="2.5"/><circle cx="110" cy="150" r="2"/><circle cx="200" cy="130" r="1.8"/><circle cx="270" cy="200" r="2"/></g>`),
-// 2 Skyline Striker
-S(lg("g2","#03045e","#0077b6","#90e0ef")+`<g fill="#fff" opacity=".35"><ellipse cx="70" cy="90" rx="50" ry="12"/><ellipse cx="240" cy="210" rx="60" ry="14"/><ellipse cx="60" cy="250" rx="40" ry="10"/></g><g fill="#03045e"><rect x="10" y="290" width="40" height="110"/><rect x="55" y="260" width="35" height="140"/><rect x="95" y="300" width="45" height="100"/><rect x="145" y="240" width="38" height="160"/><rect x="188" y="285" width="42" height="115"/><rect x="235" y="265" width="55" height="135"/></g><g transform="translate(160 140) rotate(-18)"><path d="M-85 0h-35" stroke="#fff" stroke-width="3" opacity=".6"/><path d="M-70 0L40 -10 90 0 40 10z" fill="#f1faee"/><path d="M-10 0L-45 -48H-28L25 0zM-10 0L-45 48H-28L25 0z" fill="#a8dadc"/><path d="M-70 0l-18-18h18z" fill="#e63946"/></g>`),
-// 3 Pro Futsal 27
-S(lg("g3","#38b000","#2d8a00","#004b23")+`<g fill="none" stroke="#fff" stroke-width="3" opacity=".6"><rect x="20" y="30" width="260" height="340"/><path d="M20 200h260"/><circle cx="150" cy="200" r="50"/><rect x="80" y="30" width="140" height="60"/></g><g transform="translate(150 150)"><circle r="42" fill="#fff"/><path d="M0-16l15 11-6 17H-9l-6-17z" fill="#1b1b1b"/><path d="M0-16V-42M15-5l26-8M9 12l16 22M-9 12l-16 22M-15-5l-26-8" stroke="#1b1b1b" stroke-width="3"/></g>`),
-// 4 Shadow Ronin
-S(lg("g4","#03071e","#9d0208","#e85d04")+`<circle cx="150" cy="170" r="95" fill="#e85d04" opacity=".9"/><g stroke="#03071e" stroke-width="6" opacity=".8"><path d="M30 0v400M60 0v400M250 0v400M275 0v400"/></g><g fill="#03071e"><path d="M95 190L150 140l55 50z"/><path d="M130 190h40l30 140H100z"/><rect y="330" width="300" height="70"/></g><path d="M185 235L245 155" stroke="#f1f1f1" stroke-width="3"/>`),
-// 5 Starbound Odyssey
-S(lg("g5","#10002b","#240046","#5a189a")+`<g fill="#fff"><circle cx="40" cy="50" r="1.5"/><circle cx="120" cy="30" r="1"/><circle cx="250" cy="60" r="2"/><circle cx="200" cy="20" r="1.2"/><circle cx="30" cy="170" r="1.5"/><circle cx="270" cy="150" r="1.2"/><circle cx="90" cy="260" r="1.3"/><circle cx="260" cy="260" r="1.8"/></g><circle cx="150" cy="170" r="62" fill="#9d4edd"/><circle cx="130" cy="150" r="62" fill="#c77dff" opacity=".35"/><ellipse cx="150" cy="175" rx="110" ry="20" transform="rotate(-18 150 175)" fill="none" stroke="#e0aaff" stroke-width="4"/><g transform="translate(215 255) rotate(40)"><path d="M0-26c12 10 12 30 0 42-12-12-12-32 0-42z" fill="#f8f9fa"/><circle cy="-8" r="5" fill="#00b4d8"/><path d="M-8 10l-10 12 10-3zM8 10l10 12-10-3z" fill="#ff4d6d"/></g>`),
-// 6 Turbo Kart Rally
-S(lg("g6","#ffb703","#fb8500","#d00000")+`<defs><pattern id="p6" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="#fff"/><rect x="20" y="20" width="20" height="20" fill="#fff"/><rect x="20" width="20" height="20" fill="#1b1b1b"/><rect y="20" width="20" height="20" fill="#1b1b1b"/></pattern></defs><rect width="300" height="40" fill="url(#p6)"/><path d="M-20 330Q150 200 320 300" stroke="#1b1b1b" stroke-width="60" fill="none" opacity=".35"/><g transform="translate(150 210)"><rect x="-55" y="-10" width="110" height="36" rx="12" fill="#e63946"/><rect x="-25" y="-26" width="50" height="20" rx="8" fill="#f1faee"/><circle cy="-38" r="14" fill="#1d3557"/><rect x="-4" y="-42" width="20" height="8" rx="3" fill="#a8dadc"/><circle cx="-40" cy="28" r="16" fill="#1b1b1b"/><circle cx="40" cy="28" r="16" fill="#1b1b1b"/><circle cx="-40" cy="28" r="6" fill="#ccc"/><circle cx="40" cy="28" r="6" fill="#ccc"/></g>`),
-// 7 Hoops Legends
-S(lg("g7","#370617","#d00000","#f77f00")+`<g fill="none" stroke="#fff" stroke-width="3" opacity=".4"><circle cx="150" cy="400" r="120"/><path d="M20 400V260M280 400V260"/></g><rect x="85" y="50" width="130" height="90" rx="4" fill="#f1faee" opacity=".9"/><rect x="125" y="85" width="50" height="40" fill="none" stroke="#d00000" stroke-width="3"/><ellipse cx="150" cy="150" rx="34" ry="8" fill="none" stroke="#ff6b00" stroke-width="5"/><path d="M118 152l14 46M135 156l8 46M165 156l-8 46M182 152l-14 46" stroke="#fff" stroke-width="2" opacity=".8"/><g transform="translate(150 255)"><circle r="38" fill="#e85d04"/><g fill="none" stroke="#1b0a00" stroke-width="3"><path d="M-38 0h76M0-38v76M-27-27Q0 0-27 27M27-27Q0 0 27 27"/></g></g>`)
-];
-const rp=n=>"Rp "+n.toLocaleString("id-ID");
-let cat="Semua",term="",cart=new Set(),slide=0,timer;
-const $=id=>document.getElementById(id);
-function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),1800)}
-function toggle(i){
-  if(cart.has(i)){cart.delete(i);toast(games[i].n+" dihapus dari keranjang")}
-  else{cart.add(i);toast(games[i].n+" ditambahkan ke keranjang")}
-  $("count").textContent=cart.size;render();setHero(slide,true)
-}
-function render(){
-  const list=games.map((g,i)=>({...g,raw:g.n,n:esc(g.n),i})).filter(g=>(cat==="Semua"||g.c===cat)&&g.n.toLowerCase().includes(term));
-  $("gTitle").textContent=cat==="Semua"?"Game terbaru":"Game "+cat;
-  $("grid").innerHTML=list.length?list.map(g=>{
-    const fin=Math.round(g.p*(100-g.o)/100/1000)*1000, inC=cart.has(g.i);
-    return `<article class="card"><div class="cover" style="cursor:default">${cov(g)}<span>${g.n}</span></div>
-    <div class="info"><strong>${g.n}</strong><small>${g.c} · ${g.r}</small>
-    <div class="price">${g.o?`<span class="off">-${g.o}%</span><s>${rp(g.p)}</s>`:""}<span>${rp(fin)}</span></div>
-    <a class="add" href="https://wa.me/6281378094083?text=${encodeURIComponent('Halo PlayNet, saya mau pesan game '+g.n)}" target="_blank" rel="noopener noreferrer" style="margin:8px 0 0;width:100%;display:block;text-align:center;text-decoration:none">Via WhatsApp</a>${g.i>=BASE?`<button class="del ${pend===g.i?"ask":""}" onclick="del(${g.i})">${pend===g.i?"Yakin hapus?":"Hapus game"}</button>`:""}<button class="del edit-btn" onclick="editGame(${g.i})">Edit game</button></div></article>`}).join("")
-    :`<p class="empty">Tidak ada game yang cocok. Coba kata kunci lain atau pilih kategori Store.</p>`;
-}
-function setHero(n,keep){
-  slide=n;const f=feat[n];
-  $("hTag").textContent=f.tag;$("hTitle").textContent=f.t;$("hText").textContent=f.d;
-  $("hero").style.setProperty("--glow",f.glow);
-  const hc=$("hCover");hc.innerHTML=`<div class="cover">${heroArt(f)}<span>${esc(f.cap||games[f.i].n)}</span></div>`;
-  if(!keep){hc.firstChild.classList.add("swap");fillH()}
-  $("hBtn").textContent="Via WhatsApp";
-  $("hBtn").href="https://wa.me/6281378094083?text="+encodeURIComponent("Halo PlayNet, saya mau pesan game "+games[f.i].n);
-  $("dots").innerHTML=feat.map((_,k)=>`<button class="${k===n?"on":""}" aria-label="Slide ${k+1}" onclick="setHero(${k});reset()"></button>`).join("");
-}
-function reset(){clearInterval(timer);timer=setInterval(()=>setHero((slide+1)%feat.length),6000)}
-$("nav").onclick=e=>{const b=e.target.closest("button");if(!b||document.body.classList.contains("editing"))return;cat=b.dataset.c;
-  [...$("nav").children].forEach(x=>x.classList.toggle("on",x===b));render()};
-$("q").oninput=e=>{term=e.target.value.trim().toLowerCase();render()};
-$("cartBtn").onclick=()=>{
-  if(!cart.size)return toast("Keranjang masih kosong");
-  const tot=[...cart].reduce((s,i)=>s+Math.round(games[i].p*(100-games[i].o)/100/1000)*1000,0);
-  toast(cart.size+" game · total "+rp(tot))};
-const clips=[
- {i:0,t:"Neon Drift GT",s:"Trailer resmi",caps:["Kota tidak pernah tidur","Modifikasi setiap mobil","Balapan malam dimulai"]},
- {i:1,t:"Kingdom of Ashes",s:"Trailer cerita",caps:["Kerajaan runtuh dalam semalam","Setiap pilihan punya harga","Bangkitkan api terakhir"]},
- {i:2,t:"Skyline Striker",s:"Trailer aksi",caps:["Langit adalah medan perang","Kuasai kota dari udara","Terbang. Tembak. Bertahan."]},
- {i:4,t:"Shadow Ronin",s:"Trailer gameplay",caps:["Seorang ronin tanpa tuan","Pedang bicara lebih lantang","Fajar akan menentukan"]},
- {i:5,t:"Starbound Odyssey",s:"Trailer dunia",caps:["Galaksi menunggu dijelajahi","Temukan planet baru","Perjalananmu dimulai"]}
-];
-const D=12;let ci=0,el=0,playing=true,lastCap=-1;
-const fmt=s=>"0:"+String(Math.floor(s)).padStart(2,"0");
-function upd(){
-  $("fill").style.width=(el/D*100)+"%";$("tm").textContent=clips[ci].yt?"Video YouTube":fmt(el)+" / "+fmt(D);
-  $("seek").setAttribute("aria-valuenow",Math.round(el/D*100));
-  const k=Math.min(2,Math.floor(el/(D/3)));
-  if(k!==lastCap){lastCap=k;$("cap").innerHTML="<span>"+clips[ci].caps[k].replace(/</g,"&lt;")+"</span>"}
-}
-function load(n,at=0){
-  ci=(n+clips.length)%clips.length;el=Math.max(0,Math.min(at,D-.1));lastCap=-1;
-  $("scene").innerHTML=`<div class="kb" style="animation-delay:-${el}s">${ART[clips[ci].i]}</div>`;
-  $("plist").innerHTML=clips.map((c,k)=>`<li><button class="${k===ci?"on":""}" onclick="load(${k})"><div class="th">${ART[c.i]}</div><span><b>${String(c.t).replace(/</g,"&lt;")}</b><small>${k===ci?"Sedang diputar":c.s+" · 0:12"}</small></span></button></li>`).join("");
-  upd();
-}
-function setPlay(p){playing=p;$("pp").textContent=p?"⏸":"▶";$("stage").classList.toggle("paused",!p)}
-$("pp").onclick=$("stage").onclick=()=>setPlay(!playing);
-$("pv").onclick=()=>load(ci-1);$("nx").onclick=()=>load(ci+1);
-$("seek").onclick=e=>{const r=e.currentTarget.getBoundingClientRect();load(ci,(e.clientX-r.left)/r.width*D)};
-setInterval(()=>{if(!playing||clips[ci].yt)return;el+=.1;if(el>=D)load(ci+1);else upd()},100);
-load(0);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function cov(g){
-  if(g.i<BASE)return ART[g.i]+(g.img?`<img src="${esc(g.img)}" alt="" onerror="this.remove()">`:"");
-  const im=g.img?`<img src="${esc(g.img)}" alt="" onerror="this.remove()">`:"";
-  const ch=esc((g.raw.match(/[\p{L}\p{N}]/u)||["?"])[0].toUpperCase());
-  return S(`<defs><linearGradient id="c${g.i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${g.g[0]}"/><stop offset="1" stop-color="${g.g[1]}"/></linearGradient></defs><rect width="300" height="400" fill="url(#c${g.i})"/><circle cx="230" cy="90" r="95" fill="#fff" opacity=".12"/><circle cx="50" cy="270" r="60" fill="#fff" opacity=".1"/><path d="M0 300L300 200V400H0z" fill="#000" opacity=".18"/><text x="150" y="225" text-anchor="middle" font-size="150" font-weight="800" fill="#fff" opacity=".85" font-family="Segoe UI,system-ui,sans-serif">${ch}</text>`)+im;
-}
-function save(){try{localStorage.setItem("playnet.games",JSON.stringify(games.slice(BASE)));return true}catch(e){return false}}
-function fileToCover(f){return new Promise((ok,no)=>{const r=new FileReader();r.onerror=no;r.onload=()=>{const im=new Image();im.onerror=no;im.onload=()=>{const c=document.createElement("canvas");c.width=300;c.height=400;const x=c.getContext("2d"),s=Math.max(300/im.width,400/im.height),w=im.width*s,h=im.height*s;x.drawImage(im,(300-w)/2,(400-h)/2,w,h);ok(c.toDataURL("image/jpeg",.8))};im.src=r.result};r.readAsDataURL(f)})}
-function testUrl(u){return new Promise(ok=>{const im=new Image(),t=setTimeout(()=>ok(false),6000);im.onload=()=>{clearTimeout(t);ok(true)};im.onerror=()=>{clearTimeout(t);ok(false)};im.src=u})}
-try{
-  const sv=JSON.parse(localStorage.getItem("playnet.games")||"[]"),hx=/^#[0-9a-f]{6}$/i;
-  if(Array.isArray(sv))sv.slice(0,40).forEach(x=>{
-    if(x&&typeof x.n==="string"&&x.n.trim()&&+x.p>0)games.push({n:x.n.slice(0,40),c:["Aksi","Balap","RPG","Olahraga"].includes(x.c)?x.c:"Aksi",p:Math.round(+x.p),o:Math.min(90,Math.max(0,Math.round(+x.o)||0)),g:[hx.test(x.g&&x.g[0])?x.g[0]:"#00b4d8",hx.test(x.g&&x.g[1])?x.g[1]:"#03045e"],r:"Baru",img:typeof x.img==="string"&&x.img.length<400000&&/^(data:image\/jpeg;base64,|https?:\/\/)/.test(x.img)?x.img:"",desc:typeof x.desc==="string"?x.desc.slice(0,300):"",wide:typeof x.wide==="string"&&x.wide.length<1500000&&/^data:image\/jpeg;base64,/.test(x.wide)?x.wide:""})
-  });
-}catch(e){}
-let pend=-1,pt;
-function del(i){if(!ADM)return;
-  if(pend!==i){pend=i;clearTimeout(pt);pt=setTimeout(()=>{pend=-1;render()},3000);render();return}
-  pend=-1;clearTimeout(pt);const nm=games[i].n;games.splice(i,1);
-  cart=new Set([...cart].filter(x=>x!==i).map(x=>x>i?x-1:x));$("count").textContent=cart.size;
-  feat.forEach(f=>{if(f.i===i)f.i=0;else if(f.i>i)f.i--});saveFeat();save();render();setHero(slide,true);toast(nm+" dihapus dari daftar");
-}
-$("addToggle").onclick=()=>{if(!ADM)return;
-  const f=$("addForm"),open=f.hidden;f.hidden=!open;
-  $("addToggle").setAttribute("aria-expanded",open);$("addToggle").textContent=open?"Tutup form":"+ Tambah game";
-  if(open)$("fn").focus();else endEdit();
-};
-$("addForm").onsubmit=async e=>{if(!ADM){e.preventDefault();return}
-  e.preventDefault();
-  const n=$("fn").value.trim(),p=Math.round(+$("fp").value),o=Math.round(+$("fo").value||0),er=$("ferr");
-  if(!n){er.textContent="Nama game wajib diisi.";$("fn").focus();return}
-  if(!(p>=1000)){er.textContent="Isi harga normal minimal Rp 1.000.";$("fp").focus();return}
-  if(o<0||o>90){er.textContent="Diskon harus antara 0 dan 90.";$("fo").focus();return}
-  if(games.length-BASE>=40){er.textContent="Maksimal 40 game tambahan. Hapus salah satu dulu.";return}
-  er.textContent="";
-  let img="";const file=$("ff").files[0],url=$("fu").value.trim();
-  try{
-    if(file){
-      if(!file.type.startsWith("image/")){er.textContent="File harus berupa gambar.";return}
-      img=await fileToCover(file);
-    }else if(url){
-      if(!/^https?:\/\//i.test(url)){er.textContent="Link foto harus diawali http:// atau https://.";return}
-      er.textContent="Memeriksa link foto...";
-      if(!await testUrl(url)){er.textContent="Foto dari link itu tidak bisa dimuat di halaman ini. Coba unggah file fotonya.";return}
-      img=url;
-    }
-  }catch(x){er.textContent="Foto tidak bisa dibaca. Coba file lain.";return}
-  er.textContent="";
-  let wide="";const fwf=$("fw").files[0];
-  if(fwf){
-    if(!fwf.type.startsWith("image/")){er.textContent="File preview harus berupa gambar.";return}
-    try{wide=await fileToWide(fwf)}catch(x){er.textContent="Foto preview tidak bisa dibaca. Coba file lain.";return}
-  }
-  const desc=$("fd").value.trim().slice(0,300);
-  const wasEdit=editing;
-  if(wasEdit>=0){const t=games[wasEdit];Object.assign(t,{n,c:$("fc").value,p,o,g:[$("fc1").value,$("fc2").value]});if(img)t.img=img;else if($("fr").checked)delete t.img;t.desc=desc;if(wide)t.wide=wide;else if($("fwr").checked)delete t.wide}
-  else games.push({n,c:$("fc").value,p,o,g:[$("fc1").value,$("fc2").value],r:"Baru",img,desc,wide});
-  if([save(),saveOver()].includes(false))er.textContent="Game tampil, tetapi tidak tersimpan permanen karena penyimpanan browser penuh.";
-  e.target.reset();cat="Semua";term="";$("q").value="";
-  [...$("nav").children].forEach((x,k)=>x.classList.toggle("on",k===0));
-  render();toast(n+(wasEdit>=0?" diperbarui":" ditambahkan ke daftar"));if(wasEdit>=0)endEdit();
-  $("grid").children[wasEdit>=0?wasEdit:$("grid").children.length-1].scrollIntoView({block:"nearest"});
-};
-const HX=/^#[0-9a-f]{6}$/i,CATS=["Aksi","Balap","RPG","Olahraga"];
-function clean(x){return{n:x.n.slice(0,40),c:CATS.includes(x.c)?x.c:"Aksi",p:Math.max(1000,Math.round(+x.p)||1000),o:Math.min(90,Math.max(0,Math.round(+x.o)||0)),g:[HX.test(x.g&&x.g[0])?x.g[0]:"#00b4d8",HX.test(x.g&&x.g[1])?x.g[1]:"#03045e"],img:typeof x.img==="string"&&x.img.length<400000&&/^(data:image\/jpeg;base64,|https?:\/\/)/.test(x.img)?x.img:"",desc:typeof x.desc==="string"?x.desc.slice(0,300):"",wide:typeof x.wide==="string"&&x.wide.length<1500000&&/^data:image\/jpeg;base64,/.test(x.wide)?x.wide:""}}
-function saveOver(){try{const o={};for(let i=0;i<BASE;i++)if(JSON.stringify(games[i])!==JSON.stringify(ORIG[i]))o[i]=games[i];localStorage.setItem("playnet.over",JSON.stringify(o));return true}catch(e){return false}}
-try{const ov=JSON.parse(localStorage.getItem("playnet.over")||"{}");for(const k in ov){const i=+k,x=ov[k];if(i>=0&&i<BASE&&x&&typeof x.n==="string"&&x.n.trim()){const c=clean(x);if(!c.img)delete c.img;Object.assign(games[i],c)}}}catch(e){}
-let editing=-1;
-function editGame(i){if(!ADM)return;
-  const g=games[i];editing=i;
-  $("addForm").hidden=false;$("addToggle").setAttribute("aria-expanded",true);$("addToggle").textContent="Tutup form";
-  $("formTitle").textContent="Edit game: "+g.n;
-  $("fn").value=g.n;$("fc").value=g.c;$("fp").value=g.p;$("fo").value=g.o;$("fc1").value=g.g[0];$("fc2").value=g.g[1];
-  $("fu").value="";$("ff").value="";$("fr").checked=false;$("ferr").textContent="";$("fd").value=g.desc||"";$("fw").value="";$("fwr").checked=false;$("fwrw").hidden=!g.wide;
-  $("fsub").textContent="Simpan perubahan";$("fcancel").hidden=false;$("frw").hidden=!g.img;$("frestore").hidden=i>=BASE;
-  $("addForm").scrollIntoView({block:"nearest"});$("fn").focus();
-}
-function endEdit(){editing=-1;$("addForm").reset();$("formTitle").textContent="Tambah game baru";$("fsub").textContent="Simpan game";$("fcancel").hidden=true;$("frw").hidden=true;$("fwrw").hidden=true;$("frestore").hidden=true;$("ferr").textContent=""}
-$("fcancel").onclick=endEdit;
-$("frestore").onclick=()=>{if(editing<0||editing>=BASE)return;const o=ORIG[editing];Object.assign(games[editing],{...o,g:[...o.g]});delete games[editing].img;saveOver();render();toast("Game dikembalikan ke bawaan");endEdit()};
-// teks statis
-document.querySelectorAll(".trophies span").forEach(s=>{const t=s.lastChild;if(t&&t.nodeType===3){const i=document.createElement("i");i.textContent=t.textContent;s.replaceChild(i,t)}});
-document.querySelectorAll(".plan .p").forEach(p=>{const t=p.firstChild;if(t&&t.nodeType===3){const s=document.createElement("span");s.textContent=t.textContent;p.replaceChild(s,t)}});
-{const ft=document.querySelector("footer"),nt=ft.lastChild;if(nt&&nt.nodeType===3){const p=document.createElement("p");p.className="note";p.textContent=nt.textContent.trim();ft.replaceChild(p,nt)}}
-let tx={};try{tx=JSON.parse(localStorage.getItem("playnet.text")||"{}")||{}}catch(e){}
-[".logo span","#nav button","h2:not(#gTitle)",".profile strong",".profile small",".avatar",".trophies b",".trophies i",".plan h3",".plan .p span",".plan .p small",".plan li","footer .follow","footer .note"].forEach((s,gi)=>document.querySelectorAll(s).forEach((el,k)=>{const key=gi+"-"+k;el.dataset.e=key;if(typeof tx[key]==="string")el.textContent=tx[key]}));
-// hero
-$("hTag").dataset.h="tag";$("hTitle").dataset.h="t";$("hText").dataset.h="d";
-try{const sf=JSON.parse(localStorage.getItem("playnet.feat")||"[]");if(Array.isArray(sf))sf.forEach((x,k)=>{if(feat[k]&&x){["tag","t","d"].forEach(f=>{if(typeof x[f]==="string")feat[k][f]=x[f].slice(0,300)});if(Number.isInteger(x.i)&&x.i>=0&&x.i<games.length)feat[k].i=x.i;if(typeof x.cap==="string")feat[k].cap=x.cap.slice(0,40);if(typeof x.img==="string"&&x.img.length<400000&&/^(data:image\/jpeg;base64,|https?:\/\/)/.test(x.img))feat[k].img=x.img;if(HX.test(x.glow))feat[k].glow=x.glow}})}catch(e){}
-document.addEventListener("input",e=>{
-  const el=e.target;if(!el||!el.dataset)return;
-  if(el.dataset.e){tx[el.dataset.e]=el.textContent.slice(0,300);try{localStorage.setItem("playnet.text",JSON.stringify(tx))}catch(x){}}
-  else if(el.dataset.h){feat[slide][el.dataset.h]=el.textContent.slice(0,300);saveFeat();fillH()}
-});
-document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.isContentEditable){e.preventDefault();e.target.blur()}});
-document.addEventListener("paste",e=>{if(e.target.isContentEditable){e.preventDefault();document.execCommand("insertText",false,(e.clipboardData.getData("text/plain")||"").replace(/\s+/g," "))}});
-// trailer
-try{const sc=JSON.parse(localStorage.getItem("playnet.clips")||"[]");if(Array.isArray(sc))sc.forEach((x,k)=>{if(clips[k]&&x&&typeof x.t==="string"&&Array.isArray(x.caps)){clips[k].t=x.t.slice(0,40);if(typeof x.yt==="string"&&/^[\w-]{11}$/.test(x.yt))clips[k].yt=x.yt;for(let j=0;j<3;j++)if(typeof x.caps[j]==="string")clips[k].caps[j]=x.caps[j].slice(0,60)}})}catch(e){}
-function fillT(){const c=clips[ci];$("ty").value=c.yt?"https://youtu.be/"+c.yt:"";$("tt").value=c.t;[0,1,2].forEach(k=>$("tc"+k).value=c.caps[k])}
-function saveClips(){try{localStorage.setItem("playnet.clips",JSON.stringify(clips.map(c=>({t:c.t,caps:c.caps,yt:c.yt||""}))))}catch(e){}}
-function ytId(u){const m=String(u).match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#\s]*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/i);return m?m[1]:""}
-function applyYt(){
-  const c=clips[ci],on=!!c.yt;
-  $("stage").classList.toggle("yt",on);
-  if(on){$("scene").innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${c.yt}?rel=0&playsinline=1" title="${esc(c.t)}" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;$("ylink").href="https://www.youtube.com/watch?v="+c.yt}
-  $("ylink").hidden=!on;$("pp").disabled=on;$("seek").style.pointerEvents=on?"none":"";$("seek").style.opacity=on?.35:1;
-  upd();
-}
-const _load=load;load=(n,at)=>{_load(n,at);fillT();applyYt()};
-$("ty").onchange=()=>{
-  const v=$("ty").value.trim();
-  if(!v){clips[ci].yt="";$("yerr").textContent="";saveClips();load(ci);return}
-  const id=ytId(v);
-  if(!id){$("yerr").textContent="Link YouTube tidak dikenali. Pakai link seperti youtube.com/watch?v=... atau youtu.be/...";return}
-  $("yerr").textContent="";clips[ci].yt=id;saveClips();load(ci);toast("Video YouTube dipasang");
-};
-$("tt").oninput=()=>{clips[ci].t=$("tt").value.slice(0,40);const b=$("plist").children[ci].querySelector("b");if(b)b.textContent=clips[ci].t;saveClips()};
-[0,1,2].forEach(k=>$("tc"+k).oninput=()=>{clips[ci].caps[k]=$("tc"+k).value.slice(0,60);lastCap=-1;upd();saveClips()});
-load(0);
-// link sosial
-const LK={};try{Object.assign(LK,JSON.parse(localStorage.getItem("playnet.links")||"{}"))}catch(e){}
-const okUrl=u=>typeof u==="string"&&/^https?:\/\/[^\s]+$/i.test(u);
-document.querySelectorAll(".social a").forEach(a=>{
-  const k=a.className;if(okUrl(LK[k]))a.href=LK[k];
-  a.addEventListener("click",ev=>{if(document.body.classList.contains("editing"))ev.preventDefault()});
-  const l=document.createElement("label"),inp=document.createElement("input");
-  l.textContent=a.getAttribute("aria-label");inp.type="url";inp.value=a.href;
-  inp.onchange=()=>{const v=inp.value.trim();if(okUrl(v)){a.href=v;LK[k]=v;inp.removeAttribute("aria-invalid");try{localStorage.setItem("playnet.links",JSON.stringify(LK))}catch(e){}}else{inp.setAttribute("aria-invalid","true");toast("Link harus diawali http:// atau https://")}};
-  l.appendChild(inp);$("sedit").appendChild(l);
-});
-// preview game
-function fileToWide(f){return new Promise((ok,no)=>{const r=new FileReader();r.onerror=no;r.onload=()=>{const im=new Image();im.onerror=no;im.onload=()=>{const c=document.createElement("canvas");c.width=1920;c.height=1080;const x=c.getContext("2d"),s=Math.max(1920/im.width,1080/im.height),w=im.width*s,h=im.height*s;x.drawImage(im,(1920-w)/2,(1080-h)/2,w,h);ok(c.toDataURL("image/jpeg",.72))};im.src=r.result};r.readAsDataURL(f)})}
-const DESC={Aksi:"Pertempuran cepat, gerakan presisi, dan musuh yang menuntut refleks tajam.",Balap:"Lintasan kota dan trek ekstrem dengan mobil yang bisa Anda modifikasi.",RPG:"Dunia luas, karakter yang berkembang, dan pilihan yang mengubah cerita.",Olahraga:"Laga musim penuh dengan mode karier dan pertandingan online."};
-let pvI=-1,pvLast=null;
-function pvBtn(){if(pvI>=0){$("pvadd").textContent="Via WhatsApp";$("pvadd").href="https://wa.me/6281378094083?text="+encodeURIComponent("Halo PlayNet, saya mau pesan game "+games[pvI].n)}}
-function openPv(i){
-  const g=games[i];if(!g)return;pvI=i;pvLast=document.activeElement;
-  const fin=Math.round(g.p*(100-g.o)/100/1000)*1000;
-  let art=cov({...g,img:g.wide?"":g.img,raw:g.n,i});
-  if(g.wide)art+=`<img src="${esc(g.wide)}" alt="" onerror="this.remove()">`;
-  $("pvhero").innerHTML=art+`<div class="pvtitle">${esc(g.n)}</div><span class="pvres">1920 × 1080</span>`;
-  $("pvt").textContent=g.n;$("pvmeta").textContent=g.c+" · "+g.r;$("pvdesc").textContent=g.desc||DESC[g.c]||"";
-  $("pvprice").innerHTML=(g.o?`<span class="off">-${g.o}%</span><s>${rp(g.p)}</s>`:"")+`<strong>${rp(fin)}</strong>`;
-  pvBtn();$("pv").hidden=false;document.body.style.overflow="hidden";$("pvx").focus();
-}
-function closePv(){$("pv").hidden=true;document.body.style.overflow="";pvI=-1;if(pvLast&&pvLast.focus)pvLast.focus()}
-$("pvx").onclick=closePv;
-$("pv").onclick=e=>{if(e.target===$("pv"))closePv()};
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("pv").hidden)closePv()});
+/* =========================================================
+   1. NOMOR WHATSAPP — pakai kode negara, tanpa + atau 0 di depan
+   ========================================================= */
+const WA_NUMBER = "6281234567890";
 
-// banner Pilihan editor
-function saveFeat(){try{localStorage.setItem("playnet.feat",JSON.stringify(feat.map(f=>({tag:f.tag,t:f.t,d:f.d,i:f.i,cap:f.cap||"",img:f.img||"",glow:f.glow}))));return true}catch(e){return false}}
-function heroArt(f){const g=games[f.i];let a=cov({...g,raw:g.n,i:f.i});if(f.img)a+=`<img src="${esc(f.img)}" alt="" onerror="this.remove()">`;return a}
-function fillH(){
-  const f=feat[slide];
-  $("hsl").textContent="Edit banner "+(slide+1)+" dari "+feat.length;
-  $("ht").value=f.tag;$("hti").value=f.t;$("hde").value=f.d;$("hcap").value=f.cap||"";$("hcap").placeholder=games[f.i].n;
-  $("hg").innerHTML=games.map((g,k)=>`<option value="${k}">${esc(g.n)}</option>`).join("");$("hg").value=f.i;
-  $("hgl").value=f.glow;$("hurl").value="";$("hfile").value="";$("hfr").checked=false;$("hfrw").hidden=!f.img;
+/* =========================================================
+   2. DATA SLIDER (5 item) — ganti judul, teks, harga, dan link gambar
+   Gambar sebaiknya berukuran lebar, misalnya 1600 x 600 piksel.
+   ========================================================= */
+const slides = [
+  { title: "Skyfall Odyssey", text: "Jelajahi dunia terbuka di atas awan.", price: 729000, image: "https://picsum.photos/seed/slide1/1600/600" },
+  { title: "Iron Legion",     text: "Diskon 40% hanya minggu ini.",         price: 539000, image: "https://picsum.photos/seed/slide2/1600/600" },
+  { title: "Neon Drift 2",    text: "Balapan malam di kota penuh lampu.",   price: 649000, image: "https://picsum.photos/seed/slide3/1600/600" },
+  { title: "Moonlit Quest",   text: "Petualangan RPG dengan 100+ jam cerita.", price: 399000, image: "https://picsum.photos/seed/slide4/1600/600" },
+  { title: "Goal Masters 27", text: "Musim baru, tim baru, stadion baru.",  price: 729000, image: "https://picsum.photos/seed/slide5/1600/600" },
+];
+
+/* =========================================================
+   3. DATA GAME — ganti link "image" dengan link sampul game Anda
+   price = harga normal, sale = harga diskon (null jika tidak diskon)
+   Sampul sebaiknya berukuran tegak 3:4, misalnya 600 x 800 piksel.
+   ========================================================= */
+const games = [
+  { title: "Red Dead Redemption 2",     genre: "Dunia terbuka",     price: 899000, sale: 539000, image: "https://picsum.photos/seed/game1/600/800" },
+  { title: "God of War (2018)",    genre: "Aksi",  price: 649000, sale: null,   image: "https://picsum.photos/seed/game2/600/800" },
+  { title: "The Last of Us Part II",   genre: "Aksi",      price: 799000, sale: 399000, image: "https://picsum.photos/seed/game3/600/800" },
+  { title: "Ghost of Tsushima", genre: "Petualangan", price: 729000, sale: null,   image: "https://picsum.photos/seed/game4/600/800" },
+  { title: "Uncharted 4: A Thief's End",   genre: "Aksi ",    price: 559000, sale: 279000, image: "https://picsum.photos/seed/game5/600/800" },
+  { title: "Marvel's Spider-Man",    genre: "Dunia terbuka",   price: 189000, sale: null,   image: "https://picsum.photos/seed/game6/600/800" },
+  { title: "Grand Theft Auto V",   genre: "Dunia terbuka",     price: 999000, sale: null,   image: "https://picsum.photos/seed/game7/600/800" },
+  { title: "PES 2021 Season Update",  genre: "Olahraga",      price: 459000, sale: 229000, image: "https://picsum.photos/seed/game8/600/800" },
+  { title: "Gran Turismo 7",  genre: "Balap",      price: 459000, sale: 229000, image: "https://picsum.photos/seed/game8/600/800" },
+  { title: "Need for Speed Heat",  genre: "Balap",      price: 459000, sale: 229000, image: "https://picsum.photos/seed/game8/600/800" },
+  { title: "MotoGP 2024",  genre: "Balap",      price: 459000, sale: 229000, image: "https://picsum.photos/seed/game8/600/800" },
+  { title: "Minecraft",  genre: "Multi pemain",      price: 459000, sale: 229000, image: "https://picsum.photos/seed/game8/600/800" },
+  { title: "It Takes Two",  genre: "2 pemain",      price: 459000, sale: 229000, image: "https://picsum.photos/seed/game8/600/800" },
+  { title: "A Way Out",  genre: "2 pemain",      price: 459000, sale: 229000, image: "https://picsum.photos/seed/game8/600/800" },
+];
+
+/* =========================================================
+   4. LINK SOSIAL MEDIA — ganti url dengan akun Anda.
+   Hapus satu baris jika tidak dipakai. WhatsApp otomatis memakai WA_NUMBER.
+   ========================================================= */
+const socials = [
+  { name: "Facebook",  icon: "facebook",  url: "https://facebook.com/akunanda" },
+  { name: "Instagram", icon: "instagram", url: "https://instagram.com/akunanda" },
+  { name: "YouTube",   icon: "youtube",   url: "https://youtube.com/@akunanda" },
+  { name: "TikTok",    icon: "tiktok",    url: "https://tiktok.com/@akunanda" },
+  { name: "WhatsApp",  icon: "whatsapp",  url: "https://wa.me/" + WA_NUMBER },
+];
+
+/* ================= Kode di bawah tidak perlu diubah ================= */
+const icons = {
+  facebook:  '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.5c0-.3.2-.5.5-.5z"/></svg>',
+  instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>',
+  youtube:   '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2a31 31 0 0 0-.4 3.8 31 31 0 0 0 .4 3.8 3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-3.8 31 31 0 0 0-.4-3.8zM10 15V9l5.2 3z"/></svg>',
+  tiktok:    '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3h-3.3v12.3a2.8 2.8 0 1 1-2-2.7V9.2a6.1 6.1 0 1 0 5.3 6V9a7.6 7.6 0 0 0 4.4 1.4V7.1a4.4 4.4 0 0 1-4.4-4.1z"/></svg>',
+  whatsapp:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 21l1.6-4.6A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 8.5c0 3 2.5 6 5.5 6.5l1.2-1.5-2-1-1 .8c-1-.5-2-1.5-2.4-2.4l.8-1-1-2z" fill="currentColor" stroke="none"/></svg>',
+};
+document.getElementById("socials").innerHTML = socials.map(s =>
+  `<a href="${s.url}" target="_blank" rel="noopener" aria-label="${s.name}" title="${s.name}">${icons[s.icon] || s.name}</a>`
+).join("");
+
+const rupiah = n => "Rp " + n.toLocaleString("id-ID");
+const waLink = (title, price) =>
+  `https://wa.me/${WA_NUMBER}?text=` +
+  encodeURIComponent(`Halo, saya mau pesan game ${title} seharga ${rupiah(price)}. Apakah masih tersedia?`);
+
+document.getElementById("waHeader").href =
+  `https://wa.me/${WA_NUMBER}?text=` + encodeURIComponent("Halo, saya mau tanya tentang game di Nova Store.");
+
+/* --- Slider --- */
+let current = 0, timer;
+const track = document.getElementById("track");
+track.innerHTML = slides.map(s => `
+  <div class="slide" style="background-image: linear-gradient(90deg, rgba(4,8,30,.85), rgba(4,8,30,.15) 70%), url('${s.image}')">
+    <div>
+      <h1>${s.title}</h1>
+      <p>${s.text}</p>
+      <a class="btn" href="${waLink(s.title, s.price)}" target="_blank" rel="noopener">Pesan via WhatsApp · ${rupiah(s.price)}</a>
+    </div>
+  </div>`).join("");
+document.getElementById("dots").innerHTML = slides.map((_, i) =>
+  `<button onclick="goTo(${i})" aria-label="Slide ${i + 1}"></button>`).join("");
+
+function goTo(i) {
+  current = (i + slides.length) % slides.length;
+  track.style.transform = `translateX(-${current * 100}%)`;
+  document.querySelectorAll("#dots button").forEach((d, n) => d.classList.toggle("on", n === current));
+  clearInterval(timer);
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
+    timer = setInterval(() => goTo(current + 1), 5000); // ganti 5000 = 5 detik
 }
-function hset(k,v){feat[slide][k]=v;if(!saveFeat())$("herr").textContent="Perubahan tidak tersimpan permanen karena penyimpanan browser penuh.";setHero(slide,true)}
-$("ht").oninput=()=>hset("tag",$("ht").value.slice(0,80));
-$("hti").oninput=()=>hset("t",$("hti").value.slice(0,80));
-$("hde").oninput=()=>hset("d",$("hde").value.slice(0,300));
-$("hcap").oninput=()=>hset("cap",$("hcap").value.slice(0,40));
-$("hgl").oninput=()=>hset("glow",$("hgl").value);
-$("hg").onchange=()=>{hset("i",+$("hg").value);fillH()};
-$("hurl").onchange=async()=>{
-  const u=$("hurl").value.trim(),er=$("herr");if(!u)return;
-  if(!/^https?:\/\//i.test(u)){er.textContent="Link foto harus diawali http:// atau https://.";return}
-  er.textContent="Memeriksa link foto...";
-  if(!await testUrl(u)){er.textContent="Foto dari link itu tidak bisa dimuat di halaman ini. Coba unggah file fotonya.";return}
-  er.textContent="";hset("img",u);fillH();
-};
-$("hfile").onchange=async()=>{
-  const f=$("hfile").files[0],er=$("herr");if(!f)return;
-  if(!f.type.startsWith("image/")){er.textContent="File harus berupa gambar.";return}
-  try{er.textContent="";hset("img",await fileToCover(f));fillH()}catch(e){er.textContent="Foto tidak bisa dibaca. Coba file lain."}
-};
-$("hfr").onchange=()=>{if($("hfr").checked){hset("img","");fillH()}};
-// mode edit
-function setEdit(on){if(on&&!ADM)return;
-  document.body.classList.toggle("editing",on);
-  document.querySelectorAll("[data-e],[data-h]").forEach(el=>el.contentEditable=on);
-  $("tedit").hidden=!on;$("sedit").hidden=!on;$("ereset").hidden=!on;$("hsec").hidden=!on;$("aedit").hidden=!on;if(on)fillH();
-  $("emode").textContent=on?"✓ Selesai edit":"✏️ Mode edit";$("emode").setAttribute("aria-pressed",on);
-  if(on){clearInterval(timer);setPlay(false);toast("Mode edit aktif: klik teks mana pun untuk mengubahnya")}
-  else{reset();setPlay(true);if(document.activeElement)document.activeElement.blur()}
+goTo(0);
+
+/* --- Grid game --- */
+let activeGenre = "Semua";
+function renderChips() {
+  const genres = ["Semua", ...new Set(games.map(g => g.genre))];
+  document.getElementById("chips").innerHTML = genres.map(g =>
+    `<button class="chip ${g === activeGenre ? "active" : ""}" onclick="setGenre('${g}')">${g}</button>`).join("");
 }
-$("emode").onclick=()=>setEdit(!document.body.classList.contains("editing"));
-let ask2=false,rt2;
-$("ereset").onclick=()=>{
-  if(!ask2){ask2=true;$("ereset").textContent="Yakin? Semua perubahan hilang";clearTimeout(rt2);rt2=setTimeout(()=>{ask2=false;$("ereset").textContent="Atur ulang semua"},3500);return}
-  try{["games","over","text","feat","clips","links"].forEach(k=>localStorage.removeItem("playnet."+k))}catch(e){}
-  location.reload();
-};
-// login admin
-let ADM=false;
-const ADM_SALT="playnet-v1",ADM_DEF="cf9d8d974fd03519a7d873f5f0ca1e2987655a5f91e381ccef33cb45bc7c33f3";
-async function kdf(u,p){
-  const enc=new TextEncoder(),k=await crypto.subtle.importKey("raw",enc.encode(u.trim().toLowerCase()+":"+p),"PBKDF2",false,["deriveBits"]);
-  const b=await crypto.subtle.deriveBits({name:"PBKDF2",salt:enc.encode(ADM_SALT),iterations:120000,hash:"SHA-256"},k,256);
-  return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");
+function renderGames() {
+  const q = document.getElementById("search").value.toLowerCase();
+  const list = games.filter(g => (activeGenre === "Semua" || g.genre === activeGenre) && g.title.toLowerCase().includes(q));
+  document.getElementById("grid").innerHTML = list.length ? list.map(g => {
+    const final = g.sale ?? g.price;
+    const off = g.sale ? Math.round((1 - g.sale / g.price) * 100) : 0;
+    return `
+      <article class="card">
+        <div class="cover">
+          <img src="${g.image}" alt="Sampul ${g.title}" loading="lazy">
+          ${off ? `<span class="badge">-${off}%</span>` : ""}
+        </div>
+        <div class="info">
+          <h3>${g.title}</h3>
+          <span class="genre">${g.genre}</span>
+          <div class="price"><b>${rupiah(final)}</b>${g.sale ? `<s>${rupiah(g.price)}</s>` : ""}</div>
+          <a class="order" href="${waLink(g.title, final)}" target="_blank" rel="noopener">Pesan via WhatsApp</a>
+        </div>
+      </article>`;
+  }).join("") : `<p class="empty">Game tidak ditemukan. Coba kata kunci lain.</p>`;
 }
-function admHash(){try{const s=localStorage.getItem("playnet.admin");if(s&&/^[0-9a-f]{64}$/.test(s))return s}catch(e){}return ADM_DEF}
-function setAdmin(on){
-  const was=ADM;ADM=on;document.body.classList.toggle("admin",on);
-  $("emode").hidden=!on;$("logout").hidden=!on;$("login").hidden=on;
-  try{on?sessionStorage.setItem("playnet.adm","1"):sessionStorage.removeItem("playnet.adm")}catch(e){}
-  if(!on&&was){setEdit(false);$("addForm").hidden=true;$("addToggle").setAttribute("aria-expanded",false);$("addToggle").textContent="+ Tambah game";endEdit();$("aedit").hidden=true}
-}
-function openLg(){$("lg").hidden=false;document.body.style.overflow="hidden";$("lgerr").textContent="";$("lgu").focus()}
-function closeLg(){$("lg").hidden=true;document.body.style.overflow="";$("lgp").value="";$("lgerr").textContent=""}
-$("login").onclick=openLg;$("lgc").onclick=closeLg;
-$("lg").onclick=e=>{if(e.target===$("lg"))closeLg()};
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("lg").hidden)closeLg()});
-$("logout").onclick=()=>{setAdmin(false);toast("Anda sudah keluar dari admin")};
-let fails=0,lockUntil=0;
-$("lgf").onsubmit=async e=>{
-  e.preventDefault();const er=$("lgerr");
-  if(Date.now()<lockUntil){er.textContent="Terlalu banyak percobaan. Coba lagi dalam "+Math.ceil((lockUntil-Date.now())/1000)+" detik.";return}
-  if(!window.crypto||!crypto.subtle){er.textContent="Browser ini tidak mendukung login aman.";return}
-  er.textContent="Memeriksa...";
-  let h;try{h=await kdf($("lgu").value,$("lgp").value)}catch(x){er.textContent="Login gagal diproses. Coba lagi.";return}
-  if(h===admHash()){fails=0;closeLg();$("lgu").value="";setAdmin(true);toast("Masuk sebagai admin")}
-  else{fails++;if(fails>=5){lockUntil=Date.now()+30000;fails=0;er.textContent="Terlalu banyak percobaan. Tunggu 30 detik."}else er.textContent="Username atau sandi salah."}
-};
-$("aedit").onsubmit=async e=>{
-  e.preventDefault();if(!ADM)return;
-  const u=$("anu").value.trim(),p=$("anp").value,er=$("aner");
-  if(u.length<3||/[:\s]/.test(u)){er.textContent="Username minimal 3 karakter, tanpa spasi atau titik dua.";return}
-  if(p.length<8){er.textContent="Sandi minimal 8 karakter.";return}
-  try{localStorage.setItem("playnet.admin",await kdf(u,p));er.textContent="";$("anu").value="";$("anp").value="";toast("Akun admin diperbarui di perangkat ini")}catch(x){er.textContent="Akun tidak bisa disimpan."}
-};
-try{setAdmin(sessionStorage.getItem("playnet.adm")==="1")}catch(e){setAdmin(false)}
-render();setHero(0);reset();
+function setGenre(g) { activeGenre = g; renderChips(); renderGames(); }
+document.getElementById("search").oninput = renderGames;
+renderChips();
+renderGames();
 </script>
 </body>
 </html>
